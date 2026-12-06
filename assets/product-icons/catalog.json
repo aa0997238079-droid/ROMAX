@@ -1,0 +1,95 @@
+﻿{
+    "soulstar":  {
+                     "url":  "assets/product-icons/soulstar.jpg"
+                 },
+    "meyo":  {
+                 "url":  "assets/product-icons/meyo.jpg"
+             },
+    "yohoo":  {
+                  "url":  "assets/product-icons/yohoo.jpg"
+              },
+    "likee":  {
+                  "url":  "assets/product-icons/likee.jpg"
+              },
+    "soulchill-crystals":  {
+                               "url":  "assets/product-icons/soulchill-crystals.jpg"
+                           },
+    "viva-live":  {
+                      "url":  "assets/product-icons/viva-live.jpg"
+                  },
+    "clubhouse":  {
+                      "url":  "assets/product-icons/clubhouse.jpg"
+                  },
+    "hala-chat":  {
+                      "url":  "assets/product-icons/hala-chat.jpg"
+                  },
+    "azar":  {
+                 "url":  "assets/product-icons/azar.jpg"
+             },
+    "yoyo":  {
+                 "url":  "assets/product-icons/yoyo.jpg"
+             },
+    "whisper-chat":  {
+                         "url":  "assets/product-icons/whisper-chat.jpg"
+                     },
+    "hello-yo":  {
+                     "url":  "assets/product-icons/hello-yo.jpg"
+                 },
+    "nimo-tv":  {
+                    "url":  "assets/product-icons/nimo-tv.jpg"
+                },
+    "taka":  {
+                 "url":  "assets/product-icons/taka.jpg"
+             },
+    "four-fun":  {
+                     "url":  "assets/product-icons/four-fun.jpg"
+                 },
+    "smule":  {
+                  "url":  "assets/product-icons/smule.jpg"
+              },
+    "superlive":  {
+                      "url":  "assets/product-icons/superlive.jpg"
+                  },
+    "party-star":  {
+                       "url":  "assets/product-icons/party-star.jpg"
+                   },
+    "weplay":  {
+                   "url":  "assets/product-icons/weplay.jpg"
+               },
+    "meetme":  {
+                   "url":  "assets/product-icons/meetme.jpg"
+               },
+    "cocco-live":  {
+                       "url":  "assets/product-icons/cocco-live.jpg"
+                   },
+    "yaahlan":  {
+                    "url":  "assets/product-icons/yaahlan.jpg"
+                },
+    "tiktok-coins":  {
+                         "url":  "assets/product-icons/tiktok-coins.jpg"
+                     },
+    "bigo-live":  {
+                      "url":  "assets/product-icons/bigo-live.jpg"
+                  },
+    "toptop":  {
+                   "url":  "assets/product-icons/toptop.jpg"
+               },
+    "yalla-chat":  {
+                       "url":  "assets/product-icons/yalla-chat.jpg"
+                   },
+    "xena-live":  {
+                      "url":  "assets/product-icons/xena-live.jpg"
+                  },
+    "starmaker":  {
+                      "url":  "assets/product-icons/starmaker.jpg"
+                  },
+    "sugo":  {
+                 "url":  "assets/product-icons/sugo.jpg"
+             },
+    "poppo-live":  {
+                       "url":  "assets/product-icons/poppo-live.jpg"
+                   },
+    "lama-chat":  {
+                      "url":  "assets/product-icons/lama-chat.jpg"
+                  }
+}

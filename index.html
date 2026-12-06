@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19183e">
+  <meta name="description" content="إمبراطورية روما — شحن تطبيقات وألعاب وبطاقات وخدمات رقمية وبرمجة.">
+  <title>إمبراطورية روما | شحن ألعاب وبرمجة</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="broadcast-banner" class="broadcast-banner" hidden></div>
+  <div class="announcement">
+    <div class="ticker-track" id="news-ticker">
+      <span>عروض الإمبراطورية تبدأ من هنا — اختر خدمتك واطلبها بسهولة</span>
+      <span>الشحن الرقمي متاح على مدار الساعة</span>
+      <span>شام كاش، سيريتل كاش، الهرم وUSDT متاحة للإيداع</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="إمبراطورية روما - الرئيسية">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span class="brand-copy">
+        <strong>إمبراطورية روما</strong>
+        <small>عالمك الرقمي يبدأ هنا</small>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a href="#products">المنتجات</a>
+      <a href="#payment">طرق الدفع</a>
+    </nav>
+    <div class="header-actions">
+      <label class="currency-picker" aria-label="عملة العرض">
+        <span>العملة</span>
+        <select id="currency-select">
+          <option value="USD">USD</option>
+          <option value="SYP">ل.س</option>
+          <option value="EGP">ج.م</option>
+        </select>
+      </label>
+      <span class="wallet-badge" id="wallet-badge" hidden>الرصيد المتاح: <strong id="wallet-balance">0.00 USD</strong></span>
+      <button class="header-icon" id="account-open" type="button" aria-label="تسجيل الدخول">♙</button>
+      <button class="header-icon" id="menu-open" type="button" aria-label="فتح القائمة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="workspace-tabs" role="tablist" aria-label="أقسام الحساب">
+    <button class="workspace-tab active" id="btnStore" type="button" data-tab="store" role="tab" aria-selected="true">المتجر</button>
+    <button class="workspace-tab" id="btnWallet" type="button" data-tab="wallet" role="tab" aria-selected="false">💳 إيداع رصيد</button>
+    <button class="workspace-tab" id="btnOrders" type="button" data-tab="orders" role="tab" aria-selected="false">طلباتي <span id="orderCount">0</span></button>
+    <button class="workspace-tab" id="btnAdmin" type="button" data-tab="admin" role="tab" aria-selected="false">🔒 لوحة الإدارة <span id="admin-badge-count" class="notif-dot" hidden>0</span></button>
+  </nav>
+
+  <main id="tabStore" role="tabpanel" aria-labelledby="btnStore">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span></span> باقات رقمية متنوعة</div>
+        <h1>جميع الباقات<br><em>بأسعار مناسبة</em></h1>
+        <p>اشحن تطبيقاتك وألعابك، واختر من البطاقات والخدمات الرقمية. الأسعار بالدولار وتُؤكَّد قبل الدفع.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#products">تصفّح الأقسام <span aria-hidden="true">←</span></a>
+          <a class="text-link" href="#payment">ادفع عبر شام كاش <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-avatars" aria-hidden="true"><i>R</i><i>★</i><i>✓</i></div>
+          <span>طلبك الرقمي <strong>بخطوات سهلة</strong></span>
+          <span class="trust-divider"></span>
+          <span class="trust-rating">USD <b>الدفع بالدولار</b></span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="hero-sun"></div>
+        <div class="hero-column column-left"><i></i><b></b><span></span></div>
+        <div class="hero-column column-right"><i></i><b></b><span></span></div>
+        <div class="hero-medallion"><span>RX</span><strong>ROMA</strong><small>DIGITAL STORE</small></div>
+        <div class="hero-laurel laurel-left">❧</div>
+        <div class="hero-laurel laurel-right">❧</div>
+        <div class="art-caption"><span></span> متجرك الرقمي في مكان واحد</div>
+      </div>
+      <div class="hero-bottom-line" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section class="home-dashboard" aria-label="ملخص حسابي">
+      <article class="balance-card">
+        <div class="balance-heading">
+          <div>
+            <span>الرصيد الحالي</span>
+            <strong id="home-wallet-balance">$0.00</strong>
+          </div>
+          <button class="balance-toggle" id="balance-toggle" type="button" aria-label="إظهار الرصيد" aria-pressed="false">
+            <span aria-hidden="true">◉</span>
+          </button>
+        </div>
+        <div class="balance-footer">
+          <span class="account-level" id="account-level"><i></i> حساب عادي</span>
+          <div class="balance-actions">
+            <button type="button" id="home-charge-wallet" class="button button-gold">شحن الرصيد</button>
+            <button type="button" id="home-open-wallet" class="button button-outline">محفظتي</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="home-search-wrap">
+        <label for="home-service-search">ابحث عن قسم أو خدمة</label>
+        <div class="home-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="home-service-search" type="search" placeholder="ابحث عن ببجي، Google Play، برمجة..." autocomplete="off">
+          <button id="home-search-clear" type="button" aria-label="مسح البحث" hidden>×</button>
+        </div>
+        <div id="home-search-results" class="home-search-results" hidden></div>
+      </div>
+    </section>
+
+    <section class="promo-slider" aria-label="عروض إمبراطورية روما">
+      <div class="promo-track" id="promo-track">
+        <article class="promo-slide">
+          <span class="promo-kicker">عرض الألعاب</span>
+          <h3>شحن أسرع لعالمك الرقمي</h3>
+          <p>اختر الباقة واضغط شحن الآن.</p>
+        </article>
+        <article class="promo-slide">
+          <span class="promo-kicker">محفظة الإمبراطورية</span>
+          <h3>إيداع آمن بمختلف الوسائل</h3>
+          <p>شام كاش، سيريتل كاش، الهرم وUSDT.</p>
+        </article>
+        <article class="promo-slide">
+          <span class="promo-kicker">خدمات البرمجة</span>
+          <h3>فكرتك تستحق تنفيذًا احترافيًا</h3>
+          <p>مواقع، تصميمات وحلول مخصصة.</p>
+        </article>
+      </div>
+      <div class="promo-dots" id="promo-dots" aria-label="أرقام الإعلانات">
+        <button type="button" class="active" data-promo-slide="0" aria-label="الإعلان الأول"></button>
+        <button type="button" data-promo-slide="1" aria-label="الإعلان الثاني"></button>
+        <button type="button" data-promo-slide="2" aria-label="الإعلان الثالث"></button>
+      </div>
+    </section>
+
+    <section class="main-category-grid" id="main-categories" aria-label="الأقسام الرئيسية">
+      <button type="button" class="main-category-card" data-jump-category="digital-hub">
+        <span class="main-category-icon" aria-hidden="true">✦</span>
+        <strong>تطبيقات الدردشة الصوتية والبث المباشر</strong><small>باقات تطبيقات الدردشة والبث</small>
+      </button>
+      <button type="button" class="main-category-card" data-jump-category="electronic-games">
+        <span class="main-category-icon" aria-hidden="true">✦</span>
+        <strong>الألعاب الإلكترونية</strong><small>باقات شدات وجواهر</small>
+      </button>
+      <button type="button" class="main-category-card" data-jump-category="digital-goods">
+        <span class="main-category-icon" aria-hidden="true">◈</span>
+        <strong>البطاقات الرقمية</strong><small>بطاقات وأرصدة رقمية</small>
+      </button>
+      <button type="button" class="main-category-card" data-jump-category="wallets-balances">
+        <span class="main-category-icon" aria-hidden="true">▣</span>
+        <strong>الاشتراكات والخدمات الرقمية</strong><small>اشتراكات وخدمات محلية</small>
+      </button>
+    </section>
+
+    <section class="shop-section" id="products">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span></span> اكتشف مجموعتنا</div>
+          <h2>متجر <em>الإمبراطورية</em></h2>
+        </div>
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="product-search" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج">
+        </label>
+      </div>
+
+      <nav class="category-breadcrumb" id="category-breadcrumb" aria-label="مسار الفئة"></nav>
+      <div class="category-route-heading">
+        <div>
+          <div class="eyebrow"><span></span> صفحة الفئة</div>
+          <h3 id="category-route-title">جميع الفئات</h3>
+          <p id="category-route-description">اختر فئة لاستعراض المنتجات المرتبطة بها.</p>
+        </div>
+        <button type="button" class="button button-outline" data-category-nav="all">عرض جميع الفئات</button>
+      </div>
+      <div class="category-children" id="category-children" hidden></div>
+
+      <div class="shop-controls">
+        <div class="category-tabs" id="category-tabs" role="group" aria-label="تصنيف المنتجات"></div>
+        <span class="results-label" id="results-label">عرض جميع المنتجات</span>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state" hidden>ما لقينا منتجات تطابق بحثك. جرّب كلمة ثانية.</p>
+      <p class="price-note">الأسعار المعروضة بالدولار للتوضيح، وتُعتمد الأسعار النهائية عند تأكيد الطلب.</p>
+    </section>
+
+    <section class="payment-section" id="payment">
+      <div class="payment-icon" aria-hidden="true">ش</div>
+      <div>
+        <div class="eyebrow"><span></span> طريقة الدفع المتاحة</div>
+        <h2>شام كاش <em>بالدولار الأمريكي</em></h2>
+        <p>حوّل المبلغ بعد تأكيد الطلب إلى محفظة شام كاش USD، ثم أرسل إيصال التحويل عبر واتساب.</p>
+        <div class="wallet-display">
+          <span>معرّف محفظة شام كاش</span>
+          <code id="sham-wallet-id">0dd9dd6047d2eecb9bd71658ad4dc53d</code>
+          <button type="button" class="wallet-copy" id="copy-wallet">نسخ المعرّف</button>
+        </div>
+      </div>
+      <span class="payment-currency">USD <small>دولار أمريكي</small></span>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="eyebrow"><span></span> حول المتجر</div>
+      <h2>إمبراطورية روما <em>للخدمات الرقمية</em></h2>
+      <p>وجهة واحدة لشحن التطبيقات والألعاب، والبطاقات الرقمية، والخدمات التقنية والبرمجية. نؤكد تفاصيل المنتج والسعر قبل تنفيذ أي طلب.</p>
+    </section>
+
+    <section class="closing-note">
+      <span class="closing-star" aria-hidden="true">✦</span>
+      <p>إمبراطورية روما — <strong>عالمك الرقمي يبدأ هنا.</strong></p>
+      <a href="#products" aria-label="العودة إلى المنتجات">↑</a>
+    </section>
+  </main>
+
+  <section class="workspace-panel" id="tabWallet" role="tabpanel" aria-labelledby="btnWallet" hidden>
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow"><span></span> محفظة إمبراطورية روما</div>
+        <h2>محفظتي <em>الإيداع والسحب</em></h2>
+      </div>
+    </div>
+    <div class="wallet-summary">
+      <span>الرصيد المتاح</span>
+      <strong id="wallet-page-balance">$0.00</strong>
+      <button class="balance-toggle" id="wallet-page-balance-toggle" type="button" aria-label="إخفاء الرصيد" aria-pressed="true">
+        <span aria-hidden="true">◉</span>
+      </button>
+    </div>
+    <nav class="wallet-tabs" aria-label="عمليات المحفظة">
+      <button type="button" class="active" data-wallet-tab="deposit">الإيداع</button>
+      <button type="button" data-wallet-tab="withdraw">السحب</button>
+    </nav>
+    <div class="wallet-view" data-wallet-view="deposit">
+    <div class="deposit-layout">
+      <form class="wallet-deposit-form" id="deposit-form">
+        <label for="deposit-method">وسيلة الدفع</label>
+        <select id="deposit-method" required>
+          <optgroup label="وسائل بالليرة السورية (SYP)">
+            <option value="sham">شام كاش — SYP</option>
+            <option value="syriatel">سيريتل كاش — SYP</option>
+            <option value="pyramid">شركة الهرم — SYP</option>
+          </optgroup>
+          <optgroup label="وسائل بالدولار الأمريكي (USD)">
+            <option value="usdt">USDT (TRC20) — USD</option>
+          </optgroup>
+        </select>
+        <div class="sham-box">
+          <strong>بيانات التحويل</strong>
+          <p id="method-note">حوّل المبلغ بالليرة السورية ثم أدخل رقم الإشعار.</p>
+          <div class="account-copy-row">
+            <code id="method-account">0dd9dd6047d2eecb9bd71658ad4dc53d</code>
+            <button type="button" class="wallet-copy" id="copy-method-account">نسخ</button>
+          </div>
+        </div>
+        <label for="deposit-amount" id="deposit-amount-label">المبلغ المراد تحويله بالليرة السورية (SYP)</label>
+        <input id="deposit-amount" type="number" min="1" step="1" inputmode="numeric" required>
+        <div id="deposit-calculator" class="deposit-calculator" hidden></div>
+        <label for="deposit-transaction">رقم عملية التحويل / المرجع</label>
+        <input id="deposit-transaction" type="text" maxlength="120" required>
+        <label for="deposit-receipt">صورة إيصال التحويل</label>
+        <input id="deposit-receipt" type="file" accept="image/*" required>
+        <small class="form-hint" id="receipt-file-status">أرفق صورة الإشعار؛ ستُصغّر وتُحفظ محليًا في هذا المتصفح.</small>
+        <button class="button button-gold" type="submit">إرسال طلب الإيداع للمراجعة</button>
+      </form>
+      <div class="deposit-history">
+        <h3>سجل إيداعاتي السابقة</h3>
+        <div class="table-wrap">
+          <table class="data-table mini-table">
+            <thead><tr><th>التاريخ</th><th>الوسيلة</th><th>الصافي USD / المدفوع</th><th>الإشعار</th><th>الحالة</th><th>الإجراء</th></tr></thead>
+            <tbody id="user-deposits-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="wallet-view" data-wallet-view="withdraw" hidden>
+      <div class="deposit-layout">
+        <form class="wallet-deposit-form" id="withdraw-form">
+          <label for="withdraw-method">وسيلة الاستلام</label>
+          <select id="withdraw-method" required>
+            <option value="sham">شام كاش (Sham Cash)</option>
+            <option value="syriatel">سيريتل كاش (Syriatel Cash)</option>
+            <option value="pyramid">الهرم (Pyramid)</option>
+            <option value="vodafone">فودافون كاش (Vodafone Cash)</option>
+            <option value="usdt">USDT (TRC20)</option>
+          </select>
+          <label for="withdraw-account">رقم المحفظة / عنوان الاستلام</label>
+          <input id="withdraw-account" type="text" maxlength="120" autocomplete="off" required>
+          <label for="withdraw-amount">المبلغ المراد سحبه بالدولار (USD)</label>
+          <input id="withdraw-amount" type="number" min="0.10" step="0.10" required>
+          <div id="withdraw-calculator" class="deposit-calculator" hidden></div>
+          <small class="form-hint">يتم خصم المبلغ بعد اعتماد طلب السحب، ولا يحتسب الرصيد حتى الموافقة.</small>
+          <button class="button button-gold" type="submit">إرسال طلب السحب للمراجعة</button>
+        </form>
+        <div class="deposit-history">
+          <h3>سجل طلبات السحب</h3>
+          <div class="table-wrap">
+            <table class="data-table mini-table">
+              <thead><tr><th>التاريخ</th><th>الوسيلة</th><th>المبلغ</th><th>الحساب</th><th>الحالة</th><th>الإجراء</th></tr></thead>
+              <tbody id="withdrawals-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="workspace-panel" id="tabOrders" role="tabpanel" aria-labelledby="btnOrders" hidden>
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow"><span></span> سجل الطلبات</div>
+        <h2>طلباتي <em>وحالة الشحن</em></h2>
+      </div>
+    </div>
+    <p class="panel-note">الطلبات محفوظة محليًا في هذا المتصفح فقط، ولا تُرسل إلى خادم أو فريق دعم.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>رقم الطلب</th><th>المنتج</th><th>معرّف اللاعب / الحساب</th><th>رقم عملية شام كاش</th><th>الحالة</th><th>الإجراء</th></tr></thead>
+        <tbody id="orders-table"></tbody>
+      </table>
+    </div>
+    </div>
+  </section>
+
+  <section class="workspace-panel" id="tabAdmin" role="tabpanel" aria-labelledby="btnAdmin" hidden>
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow"><span></span> إعدادات الكتالوج</div>
+        <h2>إدارة المنتجات <em>والأسعار</em></h2>
+      </div>
+      <button class="button button-outline" id="lock-admin-button" type="button">قفل اللوحة 🔒</button>
+    </div>
+    <div class="admin-warning"><strong>لوحة محلية تجريبية:</strong> التغييرات محفوظة بهذا المتصفح فقط. هذه الصفحة بلا تسجيل دخول أو صلاحيات؛ لا تنشر بيانات الطلبات أو تستخدمها لإدارة متجر فعلي قبل ربط خادم آمن.</div>
+    <nav class="admin-tabs" aria-label="تبويبات لوحة الإدارة">
+      <button type="button" class="active" data-admin-tab="overview">الإدارة العامة</button>
+      <button type="button" data-admin-tab="broadcast">شريط الإذاعة</button>
+      <button type="button" data-admin-tab="payments">الإيداعات والدفع</button>
+      <button type="button" data-admin-tab="orders">الطلبات</button>
+      <button type="button" data-admin-tab="products">المنتجات والأسعار</button>
+    </nav>
+    <div class="admin-view" data-admin-view="overview">
+      <div class="admin-grid">
+        <form class="admin-form" id="broadcast-form">
+          <h3>شريط الإذاعة العامة</h3>
+          <label for="broadcast-text">نص الإعلان</label>
+          <textarea id="broadcast-text" rows="3" maxlength="180" placeholder="مثال: خصم خاص لفترة محدودة"></textarea>
+          <button class="button button-gold" type="submit">تحديث الإعلان</button>
+          <button class="button button-outline" id="broadcast-clear" type="button">إخفاء الإعلان</button>
+        </form>
+      </div>
+    </div>
+    <div class="admin-view" data-admin-view="payments" hidden>
+    <div class="admin-grid">
+      <form class="admin-form" id="payment-accounts-form">
+        <h3>أرقام حسابات الاستلام</h3>
+        <label for="account-sham">حساب شام كاش</label>
+        <input id="account-sham" type="text" maxlength="120" required>
+        <label for="account-cash">حساب سيريتل / فودافون كاش</label>
+        <input id="account-cash" type="text" maxlength="120" required>
+        <label for="account-pyramid">حساب الهرم</label>
+        <input id="account-pyramid" type="text" maxlength="120" required>
+        <label for="account-usdt">عنوان USDT (TRC20)</label>
+        <input id="account-usdt" type="text" maxlength="120" required>
+        <button class="button button-gold" type="submit">حفظ أرقام الاستلام</button>
+      </form>
+
+      <form class="admin-form" id="admin-phone-form">
+        <h3>أمان لوحة الإدارة</h3>
+        <label for="new-admin-phone">رقم الهاتف الجديد للموافقة المحلية</label>
+        <input id="new-admin-phone" type="tel" inputmode="tel" maxlength="30" placeholder="رقم الهاتف" required>
+        <button class="button button-gold" type="submit">تحديث رقم القفل</button>
+        <small class="form-hint">قفل تجريبي للواجهة فقط، وليس حماية أمان حقيقية. لا تستخدم كلمة مرور حساسة.</small>
+      </form>
+
+      <form class="admin-form" id="rates-form">
+        <h3>أسعار الصرف مقابل 1 دولار</h3>
+        <label for="rate-syp">سعر الليرة السورية (SYP)</label>
+        <input id="rate-syp" type="number" min="1" step="1" required>
+        <label for="rate-egp">سعر الجنيه المصري (EGP)</label>
+        <input id="rate-egp" type="number" min="0.01" step="0.01" required>
+        <button class="button button-gold" type="submit">تحديث أسعار الصرف</button>
+      </form>
+
+      <div class="admin-form">
+        <h3>مراجعة طلبات الإيداع <span id="admin-deposit-badge" class="notif-dot" hidden>0</span></h3>
+        <div class="table-wrap"><table class="data-table mini-table"><thead><tr><th>العميل</th><th>الوسيلة</th><th>الصافي USD / المدفوع</th><th>الإشعار</th><th>الإيصال</th><th>الإجراء</th></tr></thead><tbody id="admin-deposits-table"></tbody></table></div>
+      </div>
+      <div class="admin-form">
+        <h3>مراجعة طلبات السحب <span id="admin-withdraw-badge" class="notif-dot" hidden>0</span></h3>
+        <div class="table-wrap"><table class="data-table mini-table"><thead><tr><th>العميل</th><th>الوسيلة</th><th>المبلغ</th><th>الحساب</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="admin-withdrawals-table"></tbody></table></div>
+      </div>
+    </div>
+    </div>
+    <div class="admin-view" data-admin-view="products" hidden>
+    <form class="admin-form" id="admin-product-form">
+      <label for="admin-category">القسم</label>
+      <select id="admin-category" required></select>
+      <label for="admin-product-name">اسم الباقة</label>
+      <input id="admin-product-name" type="text" maxlength="90" placeholder="مثال: 60 شدة UC" required>
+      <label for="admin-product-price">السعر (USD)</label>
+      <input id="admin-product-price" type="number" min="0.01" step="0.01" placeholder="0.99" required>
+      <button class="button button-gold" type="submit">إضافة المنتج للمتجر</button>
+    </form>
+    <h3 class="admin-list-title">المنتجات الحالية</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>المنتج</th><th>القسم</th><th>السعر الحالي</th><th>تعديل السعر</th></tr></thead>
+        <tbody id="admin-products-table"></tbody>
+      </table>
+    </div>
+    <section class="product-settings" id="product-settings" hidden aria-labelledby="product-settings-title">
+      <div class="settings-heading">
+        <div>
+          <div class="eyebrow"><span></span> إعداد مستقل</div>
+          <h3 id="product-settings-title">إعدادات المنتج</h3>
+        </div>
+        <button class="icon-button" id="close-product-settings" type="button" aria-label="إغلاق الإعدادات">×</button>
+      </div>
+      <p class="admin-warning"><strong>تنبيه أمني:</strong> الصفحة تعمل محليًا. لا تُدخل مفتاحًا حقيقيًا هنا؛ لا يمكن حماية مفاتيح API في المتصفح. الربط الآلي يتطلب خادمًا وسيطًا آمنًا، والمفتاح هنا يبقى في الذاكرة حتى إغلاق الصفحة فقط.</p>
+      <form class="admin-form product-settings-form" id="product-settings-form">
+        <label for="product-field-label">اسم حقل العميل</label>
+        <input id="product-field-label" type="text" maxlength="60" required>
+        <label for="product-image-url">مسار صورة المنتج أو رابط مرخّص (HTTPS)</label>
+        <input id="product-image-url" type="text" inputmode="url" maxlength="1000" placeholder="assets/product-icons/example.jpg أو https://example.com/product.png">
+        <label class="availability-toggle">
+          <input id="product-available" type="checkbox">
+          <span>المنتج متوفر حاليًا</span>
+        </label>
+        <label for="product-shipping-method">طريقة الشحن</label>
+        <select id="product-shipping-method">
+          <option value="manual">شحن يدوي</option>
+          <option value="api">شحن آلي (يتطلب خادمًا وسيطًا)</option>
+        </select>
+        <div class="api-settings" id="product-api-fields" hidden>
+          <label for="product-api-url">رابط API لدى المزود</label>
+          <input id="product-api-url" type="url" inputmode="url" maxlength="500" placeholder="https://provider.example/api">
+          <label for="product-api-key">مفتاح API (مؤقت لهذه الجلسة)</label>
+          <input id="product-api-key" type="password" autocomplete="new-password" maxlength="500" placeholder="لا تستخدم مفتاح إنتاج حقيقي">
+          <label for="product-api-service-id">معرّف الخدمة لدى المزود</label>
+          <input id="product-api-service-id" type="text" maxlength="100">
+        </div>
+        <label for="product-pricing-mode">نظام التسعير</label>
+        <select id="product-pricing-mode">
+          <option value="fixed_packages">باقات محددة</option>
+          <option value="open_quantity">كمية مفتوحة</option>
+        </select>
+        <small class="form-hint" id="product-pricing-mode-hint" hidden></small>
+        <label for="product-unit">اسم الوحدة أو نوع الكمية</label>
+        <input id="product-unit" type="text" maxlength="40" placeholder="كوينز، شدة، ألماسة، نقطة">
+        <div class="package-settings" id="fixed-package-settings" hidden>
+          <strong>إدارة الباقات</strong>
+          <div class="package-entry">
+            <input id="package-name" type="text" maxlength="70" placeholder="اسم الباقة" aria-label="اسم الباقة الجديدة">
+            <input id="package-quantity" type="number" min="1" step="1" placeholder="الكمية" aria-label="كمية الباقة الجديدة">
+            <input id="package-price" type="number" min="0.01" step="0.01" placeholder="سعر العادي USD" aria-label="سعر المستخدم العادي للباقة">
+            <input id="package-agent-price" type="number" min="0.01" step="0.01" placeholder="سعر الوكيل USD" aria-label="سعر الوكيل للباقة">
+            <button class="small-action" id="add-package" type="button">إضافة باقة</button>
+          </div>
+          <div id="product-package-list" class="product-package-list"></div>
+        </div>
+        <div class="quantity-settings" id="open-quantity-settings" hidden>
+          <div class="quantity-config-grid">
+            <label>الحد الأدنى<input id="product-min-quantity" type="number" min="1" step="1"></label>
+            <label>الحد الأقصى<input id="product-max-quantity" type="number" min="1" step="1"></label>
+            <label>مقدار الزيادة<input id="product-quantity-step" type="number" min="1" step="1"></label>
+          </div>
+          <div class="rank-price-config">
+            <label>سعر كل 100 وحدة — عادي<input id="price-per-100-regular" type="number" min="0.0001" step="0.0001"></label>
+            <label>سعر كل 100 وحدة — وكيل<input id="price-per-100-agent" type="number" min="0.0001" step="0.0001"></label>
+          </div>
+        </div>
+        <button class="button button-gold" type="submit">حفظ إعدادات المنتج</button>
+      </form>
+    </section>
+    </div>
+    <div class="admin-view" data-admin-view="orders" hidden>
+    <h3 class="admin-list-title">طلبات الشحن الواردة</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>الطلب</th><th>المنتج</th><th>المعرّف</th><th>الإشعار</th><th>الحالة والإجراء</th></tr></thead>
+        <tbody id="admin-orders-table"></tbody>
+      </table>
+    </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span class="brand-copy"><strong>إمبراطورية روما</strong><small>عالمك الرقمي يبدأ هنا</small></span>
+    </a>
+    <span>© 2026 إمبراطورية روما. جميع الحقوق محفوظة.</span>
+    <div class="footer-links">
+      <button type="button" data-open-dialog="terms-dialog">سياسة الاستخدام</button>
+      <button type="button" data-open-dialog="privacy-dialog">سياسة الخصوصية</button>
+      <a href="#products">العودة للمتجر ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="content-dialog" id="terms-dialog">
+    <div class="dialog-heading">
+      <h2>سياسة الاستخدام</h2>
+      <button class="icon-button" type="button" data-close-dialog aria-label="إغلاق">×</button>
+    </div>
+    <p>تُستخدم المنتجات والخدمات الرقمية وفق وصف كل منتج وشروط مزوّده. راجع تفاصيل طلبك والسعر قبل التحويل، ولا ترسل بيانات الدخول أو كلمات المرور.</p>
+    <p>يبدأ تنفيذ الطلب بعد تأكيد الدفع وتوفّر المنتج. المنتجات الرقمية التي تم تسليمها قد لا تكون قابلة للاسترجاع، إلا إذا تعذّر تنفيذ الطلب أو نصّت الأنظمة المعمول بها على غير ذلك.</p>
+  </dialog>
+  <dialog class="content-dialog" id="privacy-dialog">
+    <div class="dialog-heading">
+      <h2>سياسة الخصوصية</h2>
+      <button class="icon-button" type="button" data-close-dialog aria-label="إغلاق">×</button>
+    </div>
+    <p>نستخدم بيانات الطلب اللازمة للتواصل وتنفيذ الخدمة فقط. لا تُدخل معلومات بطاقتك البنكية أو كلمات مرور حساباتك في تفاصيل الطلب.</p>
+    <p>هذه النسخة لا ترسل البيانات إلى خادم ولا تعالج الدفع آليًا؛ تفاصيل الطلب تبقى على جهازك حتى تشاركها بنفسك.</p>
+  </dialog>
+  <dialog class="content-dialog" id="account-dialog">
+    <form id="account-form">
+      <div class="dialog-heading">
+        <h2>تسجيل الدخول / حساب جديد</h2>
+        <button class="icon-button" type="button" data-close-dialog aria-label="إغلاق">×</button>
+      </div>
+      <label for="account-name">البريد الإلكتروني أو اسم المستخدم</label>
+      <input id="account-name" type="text" maxlength="120" autocomplete="username" placeholder="user@example.com" required>
+      <p class="form-hint">حساب تجريبي محلي؛ لا يدخل المتجر كلمة مرور ولا ينشئ حسابًا سحابيًا أو آمنًا.</p>
+      <div class="purchase-actions">
+        <button class="button button-gold" type="submit">دخول / تسجيل محلي</button>
+        <button class="button button-outline" type="button" id="account-logout" hidden>تسجيل الخروج</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="content-dialog" id="contact-dialog">
+    <div class="dialog-heading">
+      <h2>قنوات التواصل</h2>
+      <button class="icon-button" type="button" data-close-dialog aria-label="إغلاق">×</button>
+    </div>
+    <p>رقم واتساب المتجر مرتبط. أرسل رابط قناة الواتساب إذا رغبت بإضافتها أيضًا.</p>
+  </dialog>
+  <dialog class="content-dialog receipt-dialog" id="receipt-dialog">
+    <div class="dialog-heading">
+      <h2>إيصال التحويل</h2>
+      <button class="icon-button" type="button" data-close-dialog aria-label="إغلاق">×</button>
+    </div>
+    <img id="receipt-preview" src="" alt="صورة إيصال التحويل">
+  </dialog>
+  <dialog class="content-dialog" id="admin-lock-dialog">
+    <form id="admin-lock-form">
+      <div class="dialog-heading">
+        <div>
+          <div class="eyebrow"><span></span> دخول الإدارة</div>
+          <h2>قفل لوحة الإدارة</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="إغلاق">×</button>
+      </div>
+      <p>أدخل رقم الهاتف المحدد لقفل المحاكاة المحلية.</p>
+      <input id="admin-phone-input" type="tel" inputmode="tel" maxlength="30" dir="ltr" placeholder="الافتراضي: 0900000000" autocomplete="off" required>
+      <div class="purchase-actions">
+        <button class="button button-gold" type="submit">دخول</button>
+        <button class="button button-outline" type="button" data-close-dialog>إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="content-dialog purchase-dialog" id="buy-dialog">
+    <form id="buy-form">
+      <div class="dialog-heading">
+        <div>
+          <div class="eyebrow"><span></span> تأكيد طلبك</div>
+          <h2 id="buy-product-name">شراء منتج</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="إغلاق">×</button>
+      </div>
+      <div class="product-art purchase-product-art" id="buy-product-art" role="img"></div>
+      <div class="purchase-summary">
+        <p class="purchase-price" id="buy-product-price"></p>
+        <span class="purchase-total-inline"><span>الإجمالي</span><strong id="purchase-dialog-total"></strong></span>
+      </div>
+      <p class="form-hint" id="purchase-shipping-notice"></p>
+      <div class="fixed-package-purchase" id="fixed-package-purchase" hidden>
+        <label for="purchase-package">اختر الباقة</label>
+        <select id="purchase-package"></select>
+      </div>
+      <div class="quantity-purchase" id="quantity-purchase" hidden>
+        <div class="quantity-heading">
+          <label for="purchase-quantity">الكمية المطلوبة</label>
+          <span id="purchase-unit-label"></span>
+        </div>
+        <div class="quantity-control">
+          <button type="button" id="quantity-minus" aria-label="نقصان الكمية">−</button>
+          <input id="purchase-quantity" type="number" inputmode="numeric" value="1" aria-describedby="quantity-limits">
+          <button type="button" id="quantity-plus" aria-label="زيادة الكمية">+</button>
+        </div>
+        <small class="form-hint" id="quantity-limits"></small>
+      </div>
+      <div class="purchase-account-field">
+        <label for="player-id" id="player-id-label">معرّف اللاعب / الحساب</label>
+        <input id="player-id" type="text" maxlength="100" placeholder="أدخل المعرّف المطلوب للشحن" autocomplete="off" required>
+        <small class="form-hint">لا تدخل كلمة المرور أو رمز التحقق لمرة واحدة.</small>
+      </div>
+      <p class="form-hint purchase-footer-note">تتم متابعة الطلب بعد تأكيده من رصيد محفظتك.</p>
+      <div class="purchase-actions">
+        <button class="button button-gold" type="submit">تأكيد الشراء</button>
+        <button class="button button-outline" type="button" data-close-dialog>إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+  <aside class="site-menu" id="site-menu" aria-label="قائمة المتجر" aria-hidden="true">
+    <div class="drawer-header">
+      <div><span class="eyebrow"><span></span> إمبراطورية روما</span><h2>القائمة</h2></div>
+      <button class="icon-button" id="menu-close" type="button" aria-label="إغلاق القائمة">×</button>
+    </div>
+    <div class="menu-login">
+      <strong>تسجيل الدخول</strong>
+      <p>سجّل الدخول لتجربة شراء أسهل.</p>
+      <button class="button button-outline" type="button" data-open-dialog="account-dialog">تسجيل الدخول</button>
+      <button class="google-login" type="button" data-open-dialog="account-dialog">تسجيل بواسطة Google</button>
+    </div>
+    <nav class="menu-links" aria-label="روابط المتجر">
+      <a href="#">الرئيسية</a>
+      <a href="#products">المنتجات</a>
+      <a href="#about">حول إمبراطورية روما</a>
+      <a href="#payment">طرق الدفع</a>
+      <a href="https://wa.me/963959847113" target="_blank" rel="noopener noreferrer">واتساب المتجر</a>
+      <button type="button" data-open-dialog="contact-dialog">قناة الواتساب</button>
+      <button type="button" id="theme-toggle">الوضع الفاتح</button>
+    </nav>
+  </aside>
+
+  <a class="whatsapp-float" href="https://wa.me/963959847113" target="_blank" rel="noopener noreferrer" aria-label="تواصل مع المتجر عبر واتساب">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.3L3 20l1.2-4.9a8.4 8.4 0 1 1 16.3-3.5Z"/><path d="M8.2 7.8c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5 1 1.3 1.8 2.3 2.3.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .3-.2 1.2-.8 1.6-.5.4-1.1.5-1.8.3-1.1-.3-2.4-.9-3.6-2-1.3-1.1-2.1-2.5-2.4-3.5-.3-.8-.1-1.5.2-2 .2-.2.5-.4.8-.4Z"/></svg>
+  </a>
+  <nav class="bottom-nav" aria-label="التنقل السريع للجوال">
+    <button type="button" class="active" data-bottom-tab="store">
+      <span aria-hidden="true">⌂</span><small>الرئيسية</small>
+    </button>
+    <button type="button" data-bottom-tab="orders">
+      <span aria-hidden="true">▤</span><small>طلباتي</small>
+    </button>
+    <button type="button" data-bottom-tab="wallet">
+      <span aria-hidden="true">◈</span><small>المحفظة</small>
+    </button>
+    <button type="button" data-bottom-tab="transfers">
+      <span aria-hidden="true">⇄</span><small>الحوالات</small>
+    </button>
+    <button type="button" id="bottom-support">
+      <span aria-hidden="true">◉</span><small>الدعم</small>
+    </button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
